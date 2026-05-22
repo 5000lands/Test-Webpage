@@ -1,0 +1,79 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "buildCommand": "next build",
+  "installCommand": "npm install",
+  "functions": {
+    "app/api/**/route.ts": {
+      "memory": 1024,
+      "maxDuration": 30
+    },
+    "app/api/upload/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/voice/transcribe/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/voice/extract/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/voice/post/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/matches/compute/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/video/generate/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/ocr/deed/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/ocr/id/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "app/api/cron/**/route.ts": {
+      "memory": 1024,
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/notifications",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/saved-searches?frequency=instant",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/saved-searches?frequency=daily",
+      "schedule": "30 2 * * *"
+    },
+    {
+      "path": "/api/cron/saved-searches?frequency=weekly",
+      "schedule": "30 2 * * 1"
+    },
+    {
+      "path": "/api/cron/featured-sweep",
+      "schedule": "5 * * * *"
+    },
+    {
+      "path": "/api/cron/daily-aggregates",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/cron/market-prices",
+      "schedule": "0 20 * * 0"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "5000lands",
+  "version": "4.0.0",
+  "description": "5000lands.com — Voice & Video powered land discovery platform (Phase 4)",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@vercel/postgres": "^0.10.0",
+    "@vercel/blob": "^0.23.4",
+    "@vercel/kv": "^2.0.0",
+    "@anthropic-ai/sdk": "^0.27.3",
+    "openai": "^4.65.0",
+    "razorpay": "^2.9.4",
+    "papaparse": "^5.4.1",
+    "resend": "^4.0.0",
+    "zod": "^3.23.8",
+    "jose": "^5.6.3",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.5",
+    "@types/node": "^20.14.10",
+    "@types/papaparse": "^5.3.14",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/bcryptjs": "^2.4.6",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
